@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///C:/Users/rinri/Dropbox/My%20PC%20(DESKTOP-75M9J5T)/Downloads/koei-map.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="公営競技場 訪問マップ">
+<meta property="og:description" content="競馬・ボートレース・競輪・オートレース 全97場の訪問記録">
+<title>公営競技場 訪問マップ</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f5f5f4;--bg3:#eeece9;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#aaa;
+  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.2);
+  --green:#1D9E75;--green-bg:#E1F5EE;--green-text:#0F6E56;
+  --red:#E24B4A;--red-bg:#FCEBEB;--red-text:#A32D2D;
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1a1a;--bg2:#242424;--bg3:#2e2e2e;
+    --text:#f0f0f0;--text2:#999;--text3:#666;
+    --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);
+    --green:#1D9E75;--green-bg:#085041;--green-text:#9FE1CB;
+    --red:#E24B4A;--red-bg:#501313;--red-text:#F7C1C1;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;}
+.wrap{max-width:720px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+.hdr{text-align:center;margin-bottom:2rem;}
+.hdr h1{font-size:24px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.hdr p{font-size:13px;color:var(--text2);}
+.card{background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:1rem;}
+.overall-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.overall-num{font-size:32px;font-weight:700;line-height:1;color:var(--text);}
+.overall-num span{font-size:16px;font-weight:400;color:var(--text2);}
+.overall-sub{font-size:12px;color:var(--text2);margin-top:4px;}
+.prog-wrap{flex:1;min-width:180px;}
+.prog-track{height:10px;background:var(--bg3);border-radius:5px;overflow:hidden;margin-bottom:6px;}
+.prog-fill{height:100%;border-radius:5px;background:var(--green);transition:width 0.5s ease;}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem;}
+@media(max-width:500px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+.scard{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 8px;cursor:pointer;transition:all 0.15s;user-select:none;}
+.scard:hover{background:var(--bg2);}
+.scard.active{border-color:var(--green);background:var(--green-bg);}
+.scard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.scard-dot{width:8px;height:8px;border-radius:50%;}
+.scard-emoji{font-size:14px;}
+.scard-label{font-size:11px;color:var(--text2);margin-bottom:3px;line-height:1.3;min-height:26px;display:flex;align-items:flex-end;}
+.scard-count{font-size:18px;font-weight:600;color:var(--text);}
+.scard-sub{font-size:10px;color:var(--text3);margin-bottom:5px;}
+.scard-bar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.scard-bar-fill{height:100%;border-radius:2px;transition:width 0.4s;}
+.pnl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem;}
+.pcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;}
+.pcard .lbl{font-size:11px;color:var(--text2);margin-bottom:4px;}
+.pcard .val{font-size:17px;font-weight:600;}
+.pnl-pos{color:var(--green);}
+.pnl-neg{color:var(--red);}
+.pnl-neu{color:var(--text);}
+.toolbar{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;}
+.toolbar input,.toolbar select{padding:8px 12px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);outline:none;}
+.toolbar input{flex:1;min-width:140px;}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--green);}
+.section{margin-bottom:1.5rem;}
+.sec-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:14px;font-weight:600;color:var(--text);}
+.sec-badge{font-size:11px;color:var(--text2);margin-left:auto;}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;}
+.vcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;cursor:pointer;transition:background 0.15s;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.vcard:hover{background:var(--bg2);}
+.vcard.done{border-left:3px solid var(--green);}
+.vcard-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vcard-meta{font-size:11px;color:var(--text2);}
+.vcard-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;}
+.vcard-icon{font-size:15px;line-height:1;}
+.vcard-pnl{font-size:11px;font-weight:600;}
+.empty{text-align:center;padding:2.5rem;font-size:13px;color:var(--text3);}
+/* share */
+.share-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-top:1.5rem;}
+.share-card p{font-size:12px;color:var(--text2);margin-bottom:8px;}
+.share-card textarea{width:100%;height:52px;font-size:11px;padding:8px;border:1px solid var(--border);border-radius:var(--radius);resize:none;font-family:monospace;background:var(--bg2);color:var(--text2);}
+.share-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.btn{padding:8px 16px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;cursor:pointer;font-weight:500;transition:background 0.15s;}
+.btn:hover{background:var(--bg3);}
+.btn-x{background:#000;color:#fff;border-color:#000;}
+.btn-x:hover{background:#222;}
+.btn-url{background:#fff;color:#000;border:1px solid #ddd;}
+/* overlay & modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+.overlay.open{display:flex;}
+.modal{background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border2);padding:1.5rem;max-width:360px;width:100%;margin:auto;}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;}
+.modal-head h3{font-size:16px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.modal-head .mmeta{font-size:12px;color:var(--text2);}
+.mclose{background:none;border:none;cursor:pointer;color:var(--text2);font-size:22px;line-height:1;padding:0 2px;}
+.tog-row{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--radius);padding:10px 14px;margin-bottom:1.25rem;}
+.tog{position:relative;width:42px;height:24px;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;position:absolute;}
+.tog-track{display:block;width:42px;height:24px;border-radius:12px;background:var(--border2);cursor:pointer;transition:background 0.2s;}
+.tog input:checked+.tog-track{background:var(--green);}
+.tog-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;pointer-events:none;transition:left 0.18s;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.tog input:checked~.tog-thumb{left:21px;}
+.tog-lbl{font-size:13px;font-weight:600;color:var(--text);}
+.pnl-sec label{font-size:11px;color:var(--text2);display:block;margin-bottom:4px;}
+.pnl-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.pnl-sec input{width:100%;padding:8px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);outline:none;}
+.pnl-sec input:focus{border-color:var(--green);}
+.net-box{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border-radius:var(--radius);padding:10px 14px;margin-bottom:1.25rem;}
+.net-lbl{font-size:12px;color:var(--text2);}
+.net-val{font-size:20px;font-weight:700;}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;}
+.btn-cancel{padding:8px 16px;border:1px solid var(--border2);border-radius:var(--radius);background:transparent;cursor:pointer;font-size:13px;color:var(--text2);}
+.btn-save{padding:8px 20px;border:none;border-radius:var(--radius);background:var(--green);color:#fff;cursor:pointer;font-size:13px;font-weight:600;}
+.btn-save:hover{background:#178a64;}
+/* confetti */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+.celebration-overlay{display:none;position:fixed;inset:0;z-index:9998;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);}
+.celebration-overlay.open{display:flex;}
+.celebration-box{background:var(--bg);border-radius:20px;padding:2.5rem 2rem;text-align:center;max-width:320px;animation:popIn 0.4s ease;}
+@keyframes popIn{0%{transform:scale(0.8);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.celebration-emoji{font-size:64px;margin-bottom:1rem;}
+.celebration-box h2{font-size:22px;font-weight:700;margin-bottom:8px;}
+.celebration-box p{font-size:14px;color:var(--text2);margin-bottom:1.5rem;}
+.btn-celebrate{padding:10px 24px;border:none;border-radius:var(--radius);background:var(--green);color:#fff;font-size:14px;font-weight:600;cursor:pointer;}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="celebration-overlay" id="celebration">
+  <div class="celebration-box">
+    <div class="celebration-emoji">🏆</div>
+    <h2>全97場 制覇！</h2>
+    <p>全国すべての公営競技場を訪問しました！<br>おめでとうございます！</p>
+    <button class="btn-celebrate" onclick="closeCelebration()">ありがとう！</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hdr">
+    <h1>🏟 公営競技場 訪問マップ</h1>
+    <p>競馬（JRA・地方）・ボートレース・競輪・オートレース — 全97場</p>
+  </div>
+
+  <div class="card">
+    <div class="overall-inner" id="overall">
+    <div>
+      <div class="overall-num">0<span> / 97場</span></div>
+      <div class="overall-sub">訪問済み — 達成率 0%</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+      <div class="prog-labels"><span>0</span><span>97場</span></div>
+    </div></div>
+  </div>
+
+  <div class="stats-grid" id="stats-grid"><div class="scard" onclick="setType(&#39;jra&#39;)">
+      <div class="scard-top"><div class="scard-dot" style="background:#D85A30"></div><span class="scard-emoji">🏇</span></div>
+      <div class="scard-label">競馬（JRA）</div>
+      <div class="scard-count">0</div>
+      <div class="scard-sub">/ 10場 · 0%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:0%;background:#D85A30;"></div></div>
+    </div><div class="scard" onclick="setType(&#39;chihou&#39;)">
+      <div class="scard-top"><div class="scard-dot" style="background:#993C1D"></div><span class="scard-emoji">🐴</span></div>
+      <div class="scard-label">競馬（地方）</div>
+      <div class="scard-count">0</div>
+      <div class="scard-sub">/ 15場 · 0%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:0%;background:#993C1D;"></div></div>
+    </div><div class="scard" onclick="setType(&#39;boat&#39;)">
+      <div class="scard-top"><div class="scard-dot" style="background:#378ADD"></div><span class="scard-emoji">⛵</span></div>
+      <div class="scard-label">ボートレース</div>
+      <div class="scard-count">0</div>
+      <div class="scard-sub">/ 24場 · 0%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:0%;background:#378ADD;"></div></div>
+    </div><div class="scard" onclick="setType(&#39;bicycle&#39;)">
+      <div class="scard-top"><div class="scard-dot" style="background:#639922"></div><span class="scard-emoji">🚴</span></div>
+      <div class="scard-label">競輪</div>
+      <div class="scard-count">0</div>
+      <div class="scard-sub">/ 43場 · 0%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:0%;background:#639922;"></div></div>
+    </div><div class="scard" onclick="setType(&#39;auto&#39;)">
+      <div class="scard-top"><div class="scard-dot" style="background:#BA7517"></div><span class="scard-emoji">🏍</span></div>
+      <div class="scard-label">オートレース</div>
+      <div class="scard-count">0</div>
+      <div class="scard-sub">/ 5場 · 0%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:0%;background:#BA7517;"></div></div>
+    </div></div>
+  <div class="pnl-row" id="pnl-row">
+    <div class="pcard"><div class="lbl">総投資額</div><div class="val pnl-neu">¥0</div></div>
+    <div class="pcard"><div class="lbl">総回収額</div><div class="val pnl-neu">¥0</div></div>
+    <div class="pcard"><div class="lbl">総収支</div><div class="val pnl-neu">+¥0</div></div></div>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="🔍 競技場名・都道府県を検索..." oninput="render()">
+    <select id="sf" onchange="render()">
+      <option value="all">すべて</option>
+      <option value="visited">訪問済み</option>
+      <option value="none">未訪問</option>
+    </select>
+    <select id="pf" onchange="render()">
+      <option value="all">収支すべて</option>
+      <option value="win">プラス</option>
+      <option value="lose">マイナス</option>
+      <option value="even">±0</option>
+    </select>
+  </div>
+
+  <div id="sections"><div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:#D85A30"></div>
+        <div class="sec-title">🏇 競馬（JRA）</div>
+        <div class="sec-badge">0 / 10場</div>
+      </div>
+      <div class="vgrid"><div class="vcard" onclick="openModal(&#39;jra1&#39;)">
+          <div>
+            <div class="vcard-name">札幌競馬場</div>
+            <div class="vcard-meta">北海道</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra2&#39;)">
+          <div>
+            <div class="vcard-name">函館競馬場</div>
+            <div class="vcard-meta">北海道</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra3&#39;)">
+          <div>
+            <div class="vcard-name">福島競馬場</div>
+            <div class="vcard-meta">福島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra4&#39;)">
+          <div>
+            <div class="vcard-name">新潟競馬場</div>
+            <div class="vcard-meta">新潟県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra5&#39;)">
+          <div>
+            <div class="vcard-name">中山競馬場</div>
+            <div class="vcard-meta">千葉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra6&#39;)">
+          <div>
+            <div class="vcard-name">東京競馬場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra7&#39;)">
+          <div>
+            <div class="vcard-name">中京競馬場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra8&#39;)">
+          <div>
+            <div class="vcard-name">京都競馬場</div>
+            <div class="vcard-meta">京都府</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra9&#39;)">
+          <div>
+            <div class="vcard-name">阪神競馬場</div>
+            <div class="vcard-meta">兵庫県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;jra10&#39;)">
+          <div>
+            <div class="vcard-name">小倉競馬場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div></div>
+    </div><div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:#993C1D"></div>
+        <div class="sec-title">🐴 競馬（地方）</div>
+        <div class="sec-badge">0 / 15場</div>
+      </div>
+      <div class="vgrid"><div class="vcard" onclick="openModal(&#39;ch1&#39;)">
+          <div>
+            <div class="vcard-name">ばんえい競馬場（帯広）</div>
+            <div class="vcard-meta">北海道</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch2&#39;)">
+          <div>
+            <div class="vcard-name">門別競馬場</div>
+            <div class="vcard-meta">北海道</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch3&#39;)">
+          <div>
+            <div class="vcard-name">盛岡競馬場</div>
+            <div class="vcard-meta">岩手県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch4&#39;)">
+          <div>
+            <div class="vcard-name">水沢競馬場</div>
+            <div class="vcard-meta">岩手県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch5&#39;)">
+          <div>
+            <div class="vcard-name">浦和競馬場</div>
+            <div class="vcard-meta">埼玉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch6&#39;)">
+          <div>
+            <div class="vcard-name">船橋競馬場</div>
+            <div class="vcard-meta">千葉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch7&#39;)">
+          <div>
+            <div class="vcard-name">大井競馬場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch8&#39;)">
+          <div>
+            <div class="vcard-name">川崎競馬場</div>
+            <div class="vcard-meta">神奈川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch9&#39;)">
+          <div>
+            <div class="vcard-name">金沢競馬場</div>
+            <div class="vcard-meta">石川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch10&#39;)">
+          <div>
+            <div class="vcard-name">笠松競馬場</div>
+            <div class="vcard-meta">岐阜県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch11&#39;)">
+          <div>
+            <div class="vcard-name">名古屋競馬場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch12&#39;)">
+          <div>
+            <div class="vcard-name">園田競馬場</div>
+            <div class="vcard-meta">兵庫県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch13&#39;)">
+          <div>
+            <div class="vcard-name">姫路競馬場</div>
+            <div class="vcard-meta">兵庫県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch14&#39;)">
+          <div>
+            <div class="vcard-name">高知競馬場</div>
+            <div class="vcard-meta">高知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;ch15&#39;)">
+          <div>
+            <div class="vcard-name">佐賀競馬場</div>
+            <div class="vcard-meta">佐賀県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div></div>
+    </div><div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:#378ADD"></div>
+        <div class="sec-title">⛵ ボートレース</div>
+        <div class="sec-badge">0 / 24場</div>
+      </div>
+      <div class="vgrid"><div class="vcard" onclick="openModal(&#39;boat1&#39;)">
+          <div>
+            <div class="vcard-name">桐生ボートレース場</div>
+            <div class="vcard-meta">群馬県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat2&#39;)">
+          <div>
+            <div class="vcard-name">戸田ボートレース場</div>
+            <div class="vcard-meta">埼玉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat3&#39;)">
+          <div>
+            <div class="vcard-name">江戸川ボートレース場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat4&#39;)">
+          <div>
+            <div class="vcard-name">平和島ボートレース場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat5&#39;)">
+          <div>
+            <div class="vcard-name">多摩川ボートレース場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat6&#39;)">
+          <div>
+            <div class="vcard-name">浜名湖ボートレース場</div>
+            <div class="vcard-meta">静岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat7&#39;)">
+          <div>
+            <div class="vcard-name">蒲郡ボートレース場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat8&#39;)">
+          <div>
+            <div class="vcard-name">常滑ボートレース場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat9&#39;)">
+          <div>
+            <div class="vcard-name">津ボートレース場</div>
+            <div class="vcard-meta">三重県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat10&#39;)">
+          <div>
+            <div class="vcard-name">三国ボートレース場</div>
+            <div class="vcard-meta">福井県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat11&#39;)">
+          <div>
+            <div class="vcard-name">びわこボートレース場</div>
+            <div class="vcard-meta">滋賀県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat12&#39;)">
+          <div>
+            <div class="vcard-name">住之江ボートレース場</div>
+            <div class="vcard-meta">大阪府</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat13&#39;)">
+          <div>
+            <div class="vcard-name">尼崎ボートレース場</div>
+            <div class="vcard-meta">兵庫県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat14&#39;)">
+          <div>
+            <div class="vcard-name">鳴門ボートレース場</div>
+            <div class="vcard-meta">徳島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat15&#39;)">
+          <div>
+            <div class="vcard-name">丸亀ボートレース場</div>
+            <div class="vcard-meta">香川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat16&#39;)">
+          <div>
+            <div class="vcard-name">児島ボートレース場</div>
+            <div class="vcard-meta">岡山県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat17&#39;)">
+          <div>
+            <div class="vcard-name">宮島ボートレース場</div>
+            <div class="vcard-meta">広島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat18&#39;)">
+          <div>
+            <div class="vcard-name">徳山ボートレース場</div>
+            <div class="vcard-meta">山口県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat19&#39;)">
+          <div>
+            <div class="vcard-name">下関ボートレース場</div>
+            <div class="vcard-meta">山口県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat20&#39;)">
+          <div>
+            <div class="vcard-name">若松ボートレース場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat21&#39;)">
+          <div>
+            <div class="vcard-name">芦屋ボートレース場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat22&#39;)">
+          <div>
+            <div class="vcard-name">福岡ボートレース場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat23&#39;)">
+          <div>
+            <div class="vcard-name">唐津ボートレース場</div>
+            <div class="vcard-meta">佐賀県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;boat24&#39;)">
+          <div>
+            <div class="vcard-name">大村ボートレース場</div>
+            <div class="vcard-meta">長崎県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div></div>
+    </div><div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:#639922"></div>
+        <div class="sec-title">🚴 競輪</div>
+        <div class="sec-badge">0 / 43場</div>
+      </div>
+      <div class="vgrid"><div class="vcard" onclick="openModal(&#39;bic1&#39;)">
+          <div>
+            <div class="vcard-name">函館競輪場</div>
+            <div class="vcard-meta">北海道</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic2&#39;)">
+          <div>
+            <div class="vcard-name">青森競輪場</div>
+            <div class="vcard-meta">青森県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic3&#39;)">
+          <div>
+            <div class="vcard-name">いわき平競輪場</div>
+            <div class="vcard-meta">福島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic4&#39;)">
+          <div>
+            <div class="vcard-name">弥彦競輪場</div>
+            <div class="vcard-meta">新潟県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic5&#39;)">
+          <div>
+            <div class="vcard-name">前橋競輪場</div>
+            <div class="vcard-meta">群馬県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic6&#39;)">
+          <div>
+            <div class="vcard-name">取手競輪場</div>
+            <div class="vcard-meta">茨城県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic7&#39;)">
+          <div>
+            <div class="vcard-name">宇都宮競輪場</div>
+            <div class="vcard-meta">栃木県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic8&#39;)">
+          <div>
+            <div class="vcard-name">大宮競輪場</div>
+            <div class="vcard-meta">埼玉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic9&#39;)">
+          <div>
+            <div class="vcard-name">西武園競輪場</div>
+            <div class="vcard-meta">埼玉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic10&#39;)">
+          <div>
+            <div class="vcard-name">京王閣競輪場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic11&#39;)">
+          <div>
+            <div class="vcard-name">立川競輪場</div>
+            <div class="vcard-meta">東京都</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic12&#39;)">
+          <div>
+            <div class="vcard-name">松戸競輪場</div>
+            <div class="vcard-meta">千葉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic13&#39;)">
+          <div>
+            <div class="vcard-name">千葉競輪場</div>
+            <div class="vcard-meta">千葉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic14&#39;)">
+          <div>
+            <div class="vcard-name">川崎競輪場</div>
+            <div class="vcard-meta">神奈川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic15&#39;)">
+          <div>
+            <div class="vcard-name">平塚競輪場</div>
+            <div class="vcard-meta">神奈川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic16&#39;)">
+          <div>
+            <div class="vcard-name">小田原競輪場</div>
+            <div class="vcard-meta">神奈川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic17&#39;)">
+          <div>
+            <div class="vcard-name">伊東温泉競輪場</div>
+            <div class="vcard-meta">静岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic18&#39;)">
+          <div>
+            <div class="vcard-name">静岡競輪場</div>
+            <div class="vcard-meta">静岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic19&#39;)">
+          <div>
+            <div class="vcard-name">富山競輪場</div>
+            <div class="vcard-meta">富山県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic20&#39;)">
+          <div>
+            <div class="vcard-name">福井競輪場</div>
+            <div class="vcard-meta">福井県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic21&#39;)">
+          <div>
+            <div class="vcard-name">名古屋競輪場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic22&#39;)">
+          <div>
+            <div class="vcard-name">岐阜競輪場</div>
+            <div class="vcard-meta">岐阜県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic23&#39;)">
+          <div>
+            <div class="vcard-name">大垣競輪場</div>
+            <div class="vcard-meta">岐阜県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic24&#39;)">
+          <div>
+            <div class="vcard-name">豊橋競輪場</div>
+            <div class="vcard-meta">愛知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic25&#39;)">
+          <div>
+            <div class="vcard-name">松阪競輪場</div>
+            <div class="vcard-meta">三重県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic26&#39;)">
+          <div>
+            <div class="vcard-name">四日市競輪場</div>
+            <div class="vcard-meta">三重県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic27&#39;)">
+          <div>
+            <div class="vcard-name">奈良競輪場</div>
+            <div class="vcard-meta">奈良県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic28&#39;)">
+          <div>
+            <div class="vcard-name">向日町競輪場</div>
+            <div class="vcard-meta">京都府</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic29&#39;)">
+          <div>
+            <div class="vcard-name">和歌山競輪場</div>
+            <div class="vcard-meta">和歌山県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic30&#39;)">
+          <div>
+            <div class="vcard-name">岸和田競輪場</div>
+            <div class="vcard-meta">大阪府</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic31&#39;)">
+          <div>
+            <div class="vcard-name">玉野競輪場</div>
+            <div class="vcard-meta">岡山県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic32&#39;)">
+          <div>
+            <div class="vcard-name">広島競輪場</div>
+            <div class="vcard-meta">広島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic33&#39;)">
+          <div>
+            <div class="vcard-name">防府競輪場</div>
+            <div class="vcard-meta">山口県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic34&#39;)">
+          <div>
+            <div class="vcard-name">小松島競輪場</div>
+            <div class="vcard-meta">徳島県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic35&#39;)">
+          <div>
+            <div class="vcard-name">高松競輪場</div>
+            <div class="vcard-meta">香川県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic36&#39;)">
+          <div>
+            <div class="vcard-name">松山競輪場</div>
+            <div class="vcard-meta">愛媛県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic37&#39;)">
+          <div>
+            <div class="vcard-name">高知競輪場</div>
+            <div class="vcard-meta">高知県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic38&#39;)">
+          <div>
+            <div class="vcard-name">小倉競輪場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic39&#39;)">
+          <div>
+            <div class="vcard-name">久留米競輪場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic40&#39;)">
+          <div>
+            <div class="vcard-name">武雄競輪場</div>
+            <div class="vcard-meta">佐賀県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic41&#39;)">
+          <div>
+            <div class="vcard-name">佐世保競輪場</div>
+            <div class="vcard-meta">長崎県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic42&#39;)">
+          <div>
+            <div class="vcard-name">熊本競輪場</div>
+            <div class="vcard-meta">熊本県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;bic43&#39;)">
+          <div>
+            <div class="vcard-name">別府競輪場</div>
+            <div class="vcard-meta">大分県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div></div>
+    </div><div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:#BA7517"></div>
+        <div class="sec-title">🏍 オートレース</div>
+        <div class="sec-badge">0 / 5場</div>
+      </div>
+      <div class="vgrid"><div class="vcard" onclick="openModal(&#39;auto1&#39;)">
+          <div>
+            <div class="vcard-name">川口オートレース場</div>
+            <div class="vcard-meta">埼玉県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;auto2&#39;)">
+          <div>
+            <div class="vcard-name">伊勢崎オートレース場</div>
+            <div class="vcard-meta">群馬県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;auto3&#39;)">
+          <div>
+            <div class="vcard-name">浜松オートレース場</div>
+            <div class="vcard-meta">静岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;auto4&#39;)">
+          <div>
+            <div class="vcard-name">山陽オートレース場</div>
+            <div class="vcard-meta">山口県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div><div class="vcard" onclick="openModal(&#39;auto5&#39;)">
+          <div>
+            <div class="vcard-name">飯塚オートレース場</div>
+            <div class="vcard-meta">福岡県</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">⬜</div>
+            
+          </div>
+        </div></div>
+    </div></div>
+
+  <div class="share-card">
+    <p>📤 記録をシェア・保存</p>
+    <textarea id="share-url" readonly=""></textarea>
+    <div class="share-btns">
+      <button class="btn btn-x" onclick="shareX()">𝕏 でシェア</button>
+      <button class="btn" onclick="copyUrl()">🔗 URLをコピー</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+  <div class="modal-head">
+    <div><h3 id="m-name"></h3><div class="mmeta" id="m-meta"></div></div>
+    <button class="mclose" onclick="closeModal()">×</button>
+  </div>
+  <div class="tog-row">
+    <label class="tog">
+      <input type="checkbox" id="m-tog" onchange="onToggle()">
+      <span class="tog-track"></span>
+      <span class="tog-thumb"></span>
+    </label>
+    <span class="tog-lbl" id="m-tog-lbl">未訪問</span>
+  </div>
+  <div class="pnl-sec">
+    <div class="pnl-row2">
+      <div><label>投資額（円）</label><input type="number" id="m-spent" placeholder="0" min="0" step="100" oninput="updateNet()"></div>
+      <div><label>回収額（円）</label><input type="number" id="m-gained" placeholder="0" min="0" step="100" oninput="updateNet()"></div>
+    </div>
+  </div>
+  <div class="net-box">
+    <span class="net-lbl">収支</span>
+    <span class="net-val" id="m-net">±0円</span>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+    <button class="btn-save" onclick="saveModal()">✓ 保存</button>
+  </div>
+</div>
+</div>
+
+<script>
+const TO=['jra','chihou','boat','bicycle','auto'];
+const TY={
+  jra:    {label:'競馬（JRA）',  color:'#D85A30',short:'🏇'},
+  chihou: {label:'競馬（地方）', color:'#993C1D',short:'🐴'},
+  boat:   {label:'ボートレース',color:'#378ADD',short:'⛵'},
+  bicycle:{label:'競輪',        color:'#639922',short:'🚴'},
+  auto:   {label:'オートレース',color:'#BA7517',short:'🏍'}
+};
+const VN=[
+  {id:'jra1',type:'jra',name:'札幌競馬場',pref:'北海道'},
+  {id:'jra2',type:'jra',name:'函館競馬場',pref:'北海道'},
+  {id:'jra3',type:'jra',name:'福島競馬場',pref:'福島県'},
+  {id:'jra4',type:'jra',name:'新潟競馬場',pref:'新潟県'},
+  {id:'jra5',type:'jra',name:'中山競馬場',pref:'千葉県'},
+  {id:'jra6',type:'jra',name:'東京競馬場',pref:'東京都'},
+  {id:'jra7',type:'jra',name:'中京競馬場',pref:'愛知県'},
+  {id:'jra8',type:'jra',name:'京都競馬場',pref:'京都府'},
+  {id:'jra9',type:'jra',name:'阪神競馬場',pref:'兵庫県'},
+  {id:'jra10',type:'jra',name:'小倉競馬場',pref:'福岡県'},
+  {id:'ch1',type:'chihou',name:'ばんえい競馬場（帯広）',pref:'北海道'},
+  {id:'ch2',type:'chihou',name:'門別競馬場',pref:'北海道'},
+  {id:'ch3',type:'chihou',name:'盛岡競馬場',pref:'岩手県'},
+  {id:'ch4',type:'chihou',name:'水沢競馬場',pref:'岩手県'},
+  {id:'ch5',type:'chihou',name:'浦和競馬場',pref:'埼玉県'},
+  {id:'ch6',type:'chihou',name:'船橋競馬場',pref:'千葉県'},
+  {id:'ch7',type:'chihou',name:'大井競馬場',pref:'東京都'},
+  {id:'ch8',type:'chihou',name:'川崎競馬場',pref:'神奈川県'},
+  {id:'ch9',type:'chihou',name:'金沢競馬場',pref:'石川県'},
+  {id:'ch10',type:'chihou',name:'笠松競馬場',pref:'岐阜県'},
+  {id:'ch11',type:'chihou',name:'名古屋競馬場',pref:'愛知県'},
+  {id:'ch12',type:'chihou',name:'園田競馬場',pref:'兵庫県'},
+  {id:'ch13',type:'chihou',name:'姫路競馬場',pref:'兵庫県'},
+  {id:'ch14',type:'chihou',name:'高知競馬場',pref:'高知県'},
+  {id:'ch15',type:'chihou',name:'佐賀競馬場',pref:'佐賀県'},
+  {id:'boat1',type:'boat',name:'桐生ボートレース場',pref:'群馬県'},
+  {id:'boat2',type:'boat',name:'戸田ボートレース場',pref:'埼玉県'},
+  {id:'boat3',type:'boat',name:'江戸川ボートレース場',pref:'東京都'},
+  {id:'boat4',type:'boat',name:'平和島ボートレース場',pref:'東京都'},
+  {id:'boat5',type:'boat',name:'多摩川ボートレース場',pref:'東京都'},
+  {id:'boat6',type:'boat',name:'浜名湖ボートレース場',pref:'静岡県'},
+  {id:'boat7',type:'boat',name:'蒲郡ボートレース場',pref:'愛知県'},
+  {id:'boat8',type:'boat',name:'常滑ボートレース場',pref:'愛知県'},
+  {id:'boat9',type:'boat',name:'津ボートレース場',pref:'三重県'},
+  {id:'boat10',type:'boat',name:'三国ボートレース場',pref:'福井県'},
+  {id:'boat11',type:'boat',name:'びわこボートレース場',pref:'滋賀県'},
+  {id:'boat12',type:'boat',name:'住之江ボートレース場',pref:'大阪府'},
+  {id:'boat13',type:'boat',name:'尼崎ボートレース場',pref:'兵庫県'},
+  {id:'boat14',type:'boat',name:'鳴門ボートレース場',pref:'徳島県'},
+  {id:'boat15',type:'boat',name:'丸亀ボートレース場',pref:'香川県'},
+  {id:'boat16',type:'boat',name:'児島ボートレース場',pref:'岡山県'},
+  {id:'boat17',type:'boat',name:'宮島ボートレース場',pref:'広島県'},
+  {id:'boat18',type:'boat',name:'徳山ボートレース場',pref:'山口県'},
+  {id:'boat19',type:'boat',name:'下関ボートレース場',pref:'山口県'},
+  {id:'boat20',type:'boat',name:'若松ボートレース場',pref:'福岡県'},
+  {id:'boat21',type:'boat',name:'芦屋ボートレース場',pref:'福岡県'},
+  {id:'boat22',type:'boat',name:'福岡ボートレース場',pref:'福岡県'},
+  {id:'boat23',type:'boat',name:'唐津ボートレース場',pref:'佐賀県'},
+  {id:'boat24',type:'boat',name:'大村ボートレース場',pref:'長崎県'},
+  {id:'bic1',type:'bicycle',name:'函館競輪場',pref:'北海道'},
+  {id:'bic2',type:'bicycle',name:'青森競輪場',pref:'青森県'},
+  {id:'bic3',type:'bicycle',name:'いわき平競輪場',pref:'福島県'},
+  {id:'bic4',type:'bicycle',name:'弥彦競輪場',pref:'新潟県'},
+  {id:'bic5',type:'bicycle',name:'前橋競輪場',pref:'群馬県'},
+  {id:'bic6',type:'bicycle',name:'取手競輪場',pref:'茨城県'},
+  {id:'bic7',type:'bicycle',name:'宇都宮競輪場',pref:'栃木県'},
+  {id:'bic8',type:'bicycle',name:'大宮競輪場',pref:'埼玉県'},
+  {id:'bic9',type:'bicycle',name:'西武園競輪場',pref:'埼玉県'},
+  {id:'bic10',type:'bicycle',name:'京王閣競輪場',pref:'東京都'},
+  {id:'bic11',type:'bicycle',name:'立川競輪場',pref:'東京都'},
+  {id:'bic12',type:'bicycle',name:'松戸競輪場',pref:'千葉県'},
+  {id:'bic13',type:'bicycle',name:'千葉競輪場',pref:'千葉県'},
+  {id:'bic14',type:'bicycle',name:'川崎競輪場',pref:'神奈川県'},
+  {id:'bic15',type:'bicycle',name:'平塚競輪場',pref:'神奈川県'},
+  {id:'bic16',type:'bicycle',name:'小田原競輪場',pref:'神奈川県'},
+  {id:'bic17',type:'bicycle',name:'伊東温泉競輪場',pref:'静岡県'},
+  {id:'bic18',type:'bicycle',name:'静岡競輪場',pref:'静岡県'},
+  {id:'bic19',type:'bicycle',name:'富山競輪場',pref:'富山県'},
+  {id:'bic20',type:'bicycle',name:'福井競輪場',pref:'福井県'},
+  {id:'bic21',type:'bicycle',name:'名古屋競輪場',pref:'愛知県'},
+  {id:'bic22',type:'bicycle',name:'岐阜競輪場',pref:'岐阜県'},
+  {id:'bic23',type:'bicycle',name:'大垣競輪場',pref:'岐阜県'},
+  {id:'bic24',type:'bicycle',name:'豊橋競輪場',pref:'愛知県'},
+  {id:'bic25',type:'bicycle',name:'松阪競輪場',pref:'三重県'},
+  {id:'bic26',type:'bicycle',name:'四日市競輪場',pref:'三重県'},
+  {id:'bic27',type:'bicycle',name:'奈良競輪場',pref:'奈良県'},
+  {id:'bic28',type:'bicycle',name:'向日町競輪場',pref:'京都府'},
+  {id:'bic29',type:'bicycle',name:'和歌山競輪場',pref:'和歌山県'},
+  {id:'bic30',type:'bicycle',name:'岸和田競輪場',pref:'大阪府'},
+  {id:'bic31',type:'bicycle',name:'玉野競輪場',pref:'岡山県'},
+  {id:'bic32',type:'bicycle',name:'広島競輪場',pref:'広島県'},
+  {id:'bic33',type:'bicycle',name:'防府競輪場',pref:'山口県'},
+  {id:'bic34',type:'bicycle',name:'小松島競輪場',pref:'徳島県'},
+  {id:'bic35',type:'bicycle',name:'高松競輪場',pref:'香川県'},
+  {id:'bic36',type:'bicycle',name:'松山競輪場',pref:'愛媛県'},
+  {id:'bic37',type:'bicycle',name:'高知競輪場',pref:'高知県'},
+  {id:'bic38',type:'bicycle',name:'小倉競輪場',pref:'福岡県'},
+  {id:'bic39',type:'bicycle',name:'久留米競輪場',pref:'福岡県'},
+  {id:'bic40',type:'bicycle',name:'武雄競輪場',pref:'佐賀県'},
+  {id:'bic41',type:'bicycle',name:'佐世保競輪場',pref:'長崎県'},
+  {id:'bic42',type:'bicycle',name:'熊本競輪場',pref:'熊本県'},
+  {id:'bic43',type:'bicycle',name:'別府競輪場',pref:'大分県'},
+  {id:'auto1',type:'auto',name:'川口オートレース場',pref:'埼玉県'},
+  {id:'auto2',type:'auto',name:'伊勢崎オートレース場',pref:'群馬県'},
+  {id:'auto3',type:'auto',name:'浜松オートレース場',pref:'静岡県'},
+  {id:'auto4',type:'auto',name:'山陽オートレース場',pref:'山口県'},
+  {id:'auto5',type:'auto',name:'飯塚オートレース場',pref:'福岡県'}
+];
+
+const TOTAL=VN.length;
+let S={};
+let curType='all';
+let modalId=null;
+let celebrationShown=false;
+
+function pnlOf(v){const s=S[v.id];if(!s||s.spent==null)return null;return(s.gained||0)-(s.spent||0);}
+function fmtPnl(n){if(n===null)return'';if(n>0)return'+'+Math.abs(n).toLocaleString('ja-JP')+'円';if(n<0)return'-'+Math.abs(n).toLocaleString('ja-JP')+'円';return'±0円';}
+function pnlCls(n){return n>0?'pnl-pos':n<0?'pnl-neg':'pnl-neu';}
+
+function loadS(){
+  try{S=JSON.parse(localStorage.getItem('koei_v5')||'{}');}catch(e){S={};}
+  VN.forEach(v=>{if(!S[v.id])S[v.id]={visited:false,spent:null,gained:null};});
+  try{celebrationShown=localStorage.getItem('koei_celebrated')==='1';}catch(e){}
+}
+function saveS(){
+  try{localStorage.setItem('koei_v5',JSON.stringify(S));}catch(e){}
+}
+
+function checkCelebration(){
+  const done=VN.filter(v=>S[v.id]&&S[v.id].visited).length;
+  if(done===TOTAL&&!celebrationShown){
+    celebrationShown=true;
+    try{localStorage.setItem('koei_celebrated','1');}catch(e){}
+    setTimeout(()=>{
+      document.getElementById('celebration').classList.add('open');
+      startConfetti();
+    },400);
+  }
+}
+
+function closeCelebration(){
+  document.getElementById('celebration').classList.remove('open');
+  stopConfetti();
+}
+
+/* ---- confetti ---- */
+let confettiAnim=null;
+const COLORS=['#D85A30','#378ADD','#639922','#BA7517','#1D9E75','#E24B4A','#7F77DD','#EF9F27'];
+function startConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const ctx=canvas.getContext('2d');
+  const pieces=Array.from({length:160},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,
+    w:6+Math.random()*8,h:10+Math.random()*6,
+    color:COLORS[Math.floor(Math.random()*COLORS.length)],
+    rot:Math.random()*360,vx:(Math.random()-0.5)*3,
+    vy:2+Math.random()*4,vr:(Math.random()-0.5)*6
+  }));
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x+p.w/2,p.y+p.h/2);
+      ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      if(p.y>canvas.height){p.y=-20;p.x=Math.random()*canvas.width;}
+    });
+    confettiAnim=requestAnimationFrame(frame);
+  }
+  frame();
+}
+function stopConfetti(){
+  if(confettiAnim)cancelAnimationFrame(confettiAnim);
+  const c=document.getElementById('confetti-canvas');
+  c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+
+/* ---- render ---- */
+function renderOverall(){
+  const done=VN.filter(v=>S[v.id]&&S[v.id].visited).length;
+  const pct=Math.round((done/TOTAL)*100);
+  document.getElementById('overall').innerHTML=`
+    <div>
+      <div class="overall-num">${done}<span> / ${TOTAL}場</span></div>
+      <div class="overall-sub">訪問済み — 達成率 ${pct}%</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-labels"><span>0</span><span>${TOTAL}場</span></div>
+    </div>`;
+}
+
+function renderStats(){
+  document.getElementById('stats-grid').innerHTML=TO.map(t=>{
+    const vs=VN.filter(v=>v.type===t);
+    const done=vs.filter(v=>S[v.id]&&S[v.id].visited).length;
+    const pct=Math.round((done/vs.length)*100);
+    return`<div class="scard${curType===t?' active':''}" onclick="setType('${t}')">
+      <div class="scard-top"><div class="scard-dot" style="background:${TY[t].color}"></div><span class="scard-emoji">${TY[t].short}</span></div>
+      <div class="scard-label">${TY[t].label}</div>
+      <div class="scard-count">${done}</div>
+      <div class="scard-sub">/ ${vs.length}場 · ${pct}%</div>
+      <div class="scard-bar"><div class="scard-bar-fill" style="width:${pct}%;background:${TY[t].color};"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderPnl(){
+  let sp=0,ga=0;
+  VN.forEach(v=>{const s=S[v.id]||{};if(s.spent!=null){sp+=s.spent||0;ga+=s.gained||0;}});
+  const net=ga-sp;
+  const roi=sp>0?Math.round((ga/sp)*100):null;
+  document.getElementById('pnl-row').innerHTML=`
+    <div class="pcard"><div class="lbl">総投資額</div><div class="val pnl-neu">¥${sp.toLocaleString('ja-JP')}</div></div>
+    <div class="pcard"><div class="lbl">総回収額</div><div class="val pnl-neu">¥${ga.toLocaleString('ja-JP')}</div></div>
+    <div class="pcard"><div class="lbl">総収支</div><div class="val ${pnlCls(net)}">${net>=0?'+':''}¥${net.toLocaleString('ja-JP')}${roi!==null?'<br><span style="font-size:11px;font-weight:400;">回収率'+roi+'%</span>':''}</div></div>`;
+}
+
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const sf=document.getElementById('sf').value;
+  const pf=document.getElementById('pf').value;
+  const types=curType==='all'?TO:[curType];
+  let html='';let hasAny=false;
+  types.forEach(t=>{
+    const vs=VN.filter(v=>{
+      if(v.type!==t)return false;
+      if(q&&!v.name.toLowerCase().includes(q)&&!v.pref.toLowerCase().includes(q))return false;
+      const s=S[v.id]||{};
+      if(sf==='visited'&&!s.visited)return false;
+      if(sf==='none'&&s.visited)return false;
+      const p=pnlOf(v);
+      if(pf==='win'&&!(p>0))return false;
+      if(pf==='lose'&&!(p<0))return false;
+      if(pf==='even'&&p!==0)return false;
+      return true;
+    });
+    if(!vs.length)return;
+    hasAny=true;
+    const dc=vs.filter(v=>S[v.id]&&S[v.id].visited).length;
+    html+=`<div class="section">
+      <div class="sec-hdr">
+        <div class="sec-dot" style="background:${TY[t].color}"></div>
+        <div class="sec-title">${TY[t].short} ${TY[t].label}</div>
+        <div class="sec-badge">${dc} / ${vs.length}場</div>
+      </div>
+      <div class="vgrid">${vs.map(v=>{
+        const s=S[v.id]||{};
+        const p=pnlOf(v);
+        const pc=p===null?'':p>0?'var(--green)':p<0?'var(--red)':'var(--text2)';
+        return`<div class="vcard${s.visited?' done':''}" onclick="openModal('${v.id}')">
+          <div>
+            <div class="vcard-name">${v.name}</div>
+            <div class="vcard-meta">${v.pref}</div>
+          </div>
+          <div class="vcard-right">
+            <div class="vcard-icon">${s.visited?'✅':'⬜'}</div>
+            ${p!==null?`<div class="vcard-pnl" style="color:${pc};">${fmtPnl(p)}</div>`:''}
+          </div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  });
+  document.getElementById('sections').innerHTML=hasAny?html:`<div class="empty">🔍 該当する競技場が見つかりません</div>`;
+  updateShare();
+}
+
+function setType(t){curType=curType===t?'all':t;renderStats();render();}
+
+function openModal(id){
+  const v=VN.find(x=>x.id===id);
+  modalId=id;
+  const s=S[id]||{};
+  document.getElementById('m-name').textContent=v.name;
+  document.getElementById('m-meta').textContent=v.pref+' · '+TY[v.type].label;
+  document.getElementById('m-tog').checked=!!s.visited;
+  document.getElementById('m-tog-lbl').textContent=s.visited?'訪問済み':'未訪問';
+  document.getElementById('m-spent').value=s.spent||'';
+  document.getElementById('m-gained').value=s.gained||'';
+  updateNet();
+  document.getElementById('overlay').classList.add('open');
+}
+
+function onToggle(){
+  document.getElementById('m-tog-lbl').textContent=document.getElementById('m-tog').checked?'訪問済み':'未訪問';
+}
+
+function updateNet(){
+  const sp=parseFloat(document.getElementById('m-spent').value)||0;
+  const ga=parseFloat(document.getElementById('m-gained').value)||0;
+  const n=ga-sp;
+  const el=document.getElementById('m-net');
+  el.textContent=n>0?'+'+n.toLocaleString('ja-JP')+'円':n<0?'-'+Math.abs(n).toLocaleString('ja-JP')+'円':'±0円';
+  el.className='net-val '+(n>0?'pnl-pos':n<0?'pnl-neg':'pnl-neu');
+}
+
+function saveModal(){
+  if(!modalId)return;
+  const sp=parseFloat(document.getElementById('m-spent').value);
+  const ga=parseFloat(document.getElementById('m-gained').value);
+  S[modalId]={visited:document.getElementById('m-tog').checked,spent:isNaN(sp)?null:sp,gained:isNaN(ga)?null:ga};
+  saveS();closeModal();
+  renderOverall();renderStats();renderPnl();render();
+  checkCelebration();
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open');modalId=null;}
+
+function updateShare(){
+  const parts=VN.filter(v=>{const s=S[v.id];return s&&(s.visited||s.spent!=null);}).map(v=>{
+    const s=S[v.id];
+    return v.id+':'+(s.visited?1:0)+(s.spent!=null?':'+s.spent+':'+s.gained:'');
+  });
+  const url=location.href.split('?')[0]+'?d='+encodeURIComponent(parts.join(','));
+  document.getElementById('share-url').value=url;
+  return url;
+}
+
+function copyUrl(){
+  const el=document.getElementById('share-url');el.select();document.execCommand('copy');
+  el.blur();alert('URLをコピーしました！');
+}
+
+function shareX(){
+  const done=VN.filter(v=>S[v.id]&&S[v.id].visited).length;
+  const pct=Math.round((done/TOTAL)*100);
+  let sp=0,ga=0;
+  VN.forEach(v=>{const s=S[v.id]||{};if(s.spent!=null){sp+=s.spent||0;ga+=s.gained||0;}});
+  const net=ga-sp;
+  const netStr=net===0?'±0':net>0?'+'+net.toLocaleString('ja-JP'):net.toLocaleString('ja-JP');
+  const url=updateShare();
+  const text=`🏟 公営競技場 訪問マップ\n全${TOTAL}場中 ${done}場訪問済み（達成率${pct}%）${sp>0?'\n💰 収支：'+netStr+'円':''}\n`;
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');
+}
+
+function loadFromUrl(){
+  const p=new URLSearchParams(location.search).get('d');
+  if(!p)return;
+  p.split(',').forEach(part=>{
+    const[id,vis,sp,ga]=part.split(':');
+    if(id){S[id]=S[id]||{};S[id].visited=vis==='1';if(sp!==undefined)S[id].spent=parseFloat(sp);if(ga!==undefined)S[id].gained=parseFloat(ga);}
+  });
+}
+
+loadS();loadFromUrl();
+renderOverall();renderStats();renderPnl();render();
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+
+
+</body></html>
